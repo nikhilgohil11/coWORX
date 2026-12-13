@@ -1,0 +1,5 @@
+export const MEMBER_APP_URL = 'https://members.coworx.app'
+export const MEMBER_PORTAL_URL = 'https://members.coworx.app/enquiry'
+export const SPACE_PORTAL_URL = 'https://members.coworx.app/space'
+export const MEMBER_LOGIN_URL = 'https://members.coworx.app/login'
+export const MEMBER_PRICING_URL = 'https://members.coworx.app/pricing'

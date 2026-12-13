@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join coWORX Virar — Book a Free Tour</title>
+  <meta name="description" content="Get a productive desk in Global City, Virar West. High-speed WiFi, meeting rooms, and flexible plans from ₹99. Book your free tour today." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/images/main1.jpeg" />
+  <style>
+    :root {
+      --navy: #0f1b33;
+      --navy-mid: #1a2744;
+      --ink: #14233a;
+      --amber: #f5a623;
+      --amber-deep: #d48a0f;
+      --cream: #eef2f6;
+      --muted: #5c6b7a;
+      --line: rgba(20, 35, 58, 0.12);
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 18px 50px rgba(15, 27, 51, 0.18);
+      --font: "Outfit", system-ui, sans-serif;
+      --display: "Syne", "Outfit", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      color: var(--white);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      animation: heroZoom 18s ease-out forwards;
+    }
+
+    .hero__shade {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(105deg, rgba(15, 27, 51, 0.92) 0%, rgba(15, 27, 51, 0.78) 48%, rgba(15, 27, 51, 0.45) 100%),
+        linear-gradient(to top, rgba(15, 27, 51, 0.75), transparent 42%);
+    }
+
+    .hero__inner {
+      padding: 2rem 0 3rem;
+      display: grid;
+      gap: 2rem;
+      align-items: end;
+    }
+
+    @media (min-width: 900px) {
+      .hero__inner {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3rem;
+        padding: 3.5rem 0 4rem;
+      }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      animation: rise 0.7s ease both;
+    }
+
+    .brand img {
+      height: 42px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .brand span {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.35rem, 5.2vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      max-width: 14ch;
+      animation: rise 0.75s ease 0.08s both;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amber);
+    }
+
+    .hero__lead {
+      margin-top: 1rem;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 36ch;
+      animation: rise 0.75s ease 0.16s both;
+    }
+
+    .proof-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1.5rem;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.92rem;
+      animation: rise 0.75s ease 0.24s both;
+    }
+
+    .proof-inline strong { color: var(--white); font-weight: 700; }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 1.35rem 1.25rem 1.4rem;
+      box-shadow: var(--shadow);
+      animation: rise 0.8s ease 0.2s both;
+    }
+
+    @media (min-width: 900px) {
+      .form-card { padding: 1.6rem 1.5rem 1.7rem; }
+    }
+
+    .form-card h2 {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .field { margin-bottom: 0.85rem; }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.22);
+    }
+
+    .cta {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--amber), var(--amber-deep));
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.02rem;
+      padding: 0.95rem 1.2rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .cta:hover { filter: brightness(1.03); transform: translateY(-1px); }
+    .cta:active { transform: translateY(0); }
+
+    .form-note {
+      margin-top: 0.75rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .form-success.is-visible { display: block; }
+    .form-card.is-sent .form-body { display: none; }
+
+    .form-success h3 {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* —— Sections —— */
+    section { padding: 4.5rem 0; }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber-deep);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 18ch;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 48ch;
+      font-size: 1.05rem;
+    }
+
+    /* Benefits */
+    .benefits { background: var(--white); }
+
+    .benefit-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 980px) {
+      .benefit-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .benefit {
+      padding: 0.25rem 0.15rem;
+    }
+
+    .benefit__num {
+      font-family: var(--display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 0.55rem;
+    }
+
+    .benefit h3 {
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .benefit p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Social proof */
+    .social {
+      background:
+        radial-gradient(circle at 10% 20%, rgba(245, 166, 35, 0.12), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(26, 39, 68, 0.08), transparent 35%),
+        var(--cream);
+    }
+
+    .quote-grid {
+      margin-top: 2.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 800px) {
+      .quote-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .quote {
+      padding: 1.35rem 1.2rem;
+      border-top: 2px solid var(--amber);
+    }
+
+    .quote p {
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+
+    .quote footer {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .quote strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .stats {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+    }
+
+    .stats strong {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .stats span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq { background: var(--white); }
+
+    .faq-list {
+      margin-top: 2rem;
+      max-width: 720px;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 650;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--amber-deep);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    details[open] summary::after { content: "–"; }
+
+    details p {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    /* Final CTA */
+    .final {
+      position: relative;
+      color: var(--white);
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--navy);
+    }
+
+    .final::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(245, 166, 35, 0.22), transparent 35%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+    }
+
+    .final .wrap {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .final .wrap {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 3rem;
+      }
+    }
+
+    .final .section-title { color: var(--white); max-width: 16ch; }
+    .final .section-lead { color: rgba(255, 255, 255, 0.75); }
+    .final .section-kicker { color: var(--amber); }
+
+    .final .form-card {
+      animation: none;
+      background: var(--white);
+    }
+
+    /* Footer */
+    footer {
+      background: #0b1426;
+      color: rgba(255, 255, 255, 0.55);
+      padding: 1.25rem 0;
+      font-size: 0.82rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to { transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. HERO: brand + headline + form + proof (no nav) -->
+  <header class="hero">
+    <div class="hero__media" aria-hidden="true">
+      <img src="/images/main1.jpeg" alt="" width="1600" height="1067" fetchpriority="high" />
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="wrap hero__inner">
+      <div>
+        <div class="brand">
+          <img src="/images/coworx.logo.png" alt="coWORX" width="180" height="48" />
+        </div>
+        <h1>Get a desk in Virar West — <em>tour free</em></h1>
+        <p class="hero__lead">
+          Join coWORX at Global City. Fast WiFi, meeting rooms, and flexible plans from ₹99. Tell us when you’d like to visit.
+        </p>
+        <div class="proof-inline">
+          <span><strong>100 Mbps</strong> fiber WiFi</span>
+          <span><strong>24/7</strong> power backup</span>
+          <span><strong>Open</strong> 10 AM – 10 PM</span>
+        </div>
+      </div>
+
+      <div class="form-card" id="tour-form">
+        <div class="form-body">
+          <h2>Book your free tour</h2>
+          <p>Takes under 30 seconds. You’ll continue on the coWORX member app.</p>
+          <form id="lead-form" novalidate>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91 98765 43210" />
+            </div>
+            <div class="field">
+              <label for="plan">What are you looking for?</label>
+              <select id="plan" name="plan" required>
+                <option value="" disabled selected>Select one</option>
+                <option>Day Pass / Daily</option>
+                <option>Weekly or Monthly desk</option>
+                <option>Team seats</option>
+                <option>Just touring first</option>
+              </select>
+            </div>
+            <button class="cta" type="submit">Book my free tour</button>
+            <p class="form-note">No spam. We only use this to open your membership enquiry.</p>
+          </form>
+        </div>
+        <div class="form-success" id="form-success" aria-live="polite">
+          <h3>You’re almost there</h3>
+          <p>The membership enquiry page is opening. If it didn’t open, <a href="https://members.coworx.app/enquiry" target="_blank" rel="noopener noreferrer">tap here</a>.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Benefits -->
+  <section class="benefits" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <p class="section-kicker">Why members stay</p>
+      <h2 class="section-title" id="benefits-title">Work better without the usual office stress</h2>
+      <p class="section-lead">Outcomes you feel from day one — not a feature list.</p>
+
+      <div class="benefit-grid">
+        <article class="benefit">
+          <div class="benefit__num">01</div>
+          <h3>Focus without home noise</h3>
+          <p>A quiet, air-conditioned desk so deep work actually happens.</p>
+        </article>
+        <article class="benefit">
+          <div class="benefit__num">02</div>
+          <h3>Calls that don’t drop</h3>
+          <p>100 Mbps fiber and backup power keep meetings reliable.</p>
+        </article>
+        <article class="benefit">
+          <div class="benefit__num">03</div>
+          <h3>Pay only for days you need</h3>
+          <p>Daily, weekly, and monthly plans — start from ₹99.</p>
+        </article>
+        <article class="benefit">
+          <div class="benefit__num">04</div>
+          <h3>Meet people who build</h3>
+          <p>Freelancers, founders, and remote teams in one space.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Social proof -->
+  <section class="social" aria-labelledby="social-title">
+    <div class="wrap">
+      <p class="section-kicker">Member stories</p>
+      <h2 class="section-title" id="social-title">People already working from coWORX</h2>
+
+      <div class="quote-grid">
+        <blockquote class="quote">
+          <p>“coWORX has completely transformed how I work. The environment is professional, the coffee is amazing, and I’ve met incredible collaborators here.”</p>
+          <footer><strong>Riya Sharma</strong> Freelance Designer</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“Best coworking space in Virar! The high-speed internet is a game changer, and the meeting rooms are perfect for client calls.”</p>
+          <footer><strong>Arjun Patel</strong> Startup Founder</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“The energy at coWORX is unmatched. I love the flexible plans and the community events they organize every month.”</p>
+          <footer><strong>Sneha Desai</strong> Content Creator</footer>
+        </blockquote>
+      </div>
+
+      <div class="stats" aria-label="Quick facts">
+        <div><strong>₹99</strong><span>starting day rate</span></div>
+        <div><strong>Virar West</strong><span>Global City location</span></div>
+        <div><strong>Free tour</strong><span>no commitment</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FAQ / objections -->
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="section-kicker">Quick answers</p>
+      <h2 class="section-title" id="faq-title">Common questions before you visit</h2>
+
+      <div class="faq-list">
+        <details open>
+          <summary>Do I need to buy a plan before touring?</summary>
+          <p>No. Book a free tour first. Pick a plan only if the space feels right.</p>
+        </details>
+        <details>
+          <summary>Where exactly are you located?</summary>
+          <p>Global City, Virar West, India. We’re easy to reach and open Mon–Sat, 10 AM – 10 PM.</p>
+        </details>
+        <details>
+          <summary>What’s included with a desk?</summary>
+          <p>High-speed WiFi, AC workspace, power backup, coffee &amp; tea, and access to common areas. Meeting rooms are available when you need them.</p>
+        </details>
+        <details>
+          <summary>Can my small team join together?</summary>
+          <p>Yes. We have team plans for 2 and 4 seats, plus enterprise options for larger groups.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Final CTA + form -->
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap">
+      <div>
+        <p class="section-kicker">Ready when you are</p>
+        <h2 class="section-title" id="final-title">See the space. Then decide.</h2>
+        <p class="section-lead">One short form. You’ll finish the enquiry on members.coworx.app.</p>
+      </div>
+
+      <div class="form-card" id="tour-form-bottom">
+        <div class="form-body">
+          <h2>Book your free tour</h2>
+          <p>Same quick form. You’ll continue on the coWORX member app.</p>
+          <form id="lead-form-bottom" novalidate>
+            <div class="field">
+              <label for="name2">Full name</label>
+              <input id="name2" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="phone2">Mobile number</label>
+              <input id="phone2" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91 98765 43210" />
+            </div>
+            <div class="field">
+              <label for="plan2">What are you looking for?</label>
+              <select id="plan2" name="plan" required>
+                <option value="" disabled selected>Select one</option>
+                <option>Day Pass / Daily</option>
+                <option>Weekly or Monthly desk</option>
+                <option>Team seats</option>
+                <option>Just touring first</option>
+              </select>
+            </div>
+            <button class="cta" type="submit">Book my free tour</button>
+            <p class="form-note">No spam. We only use this to open your membership enquiry.</p>
+          </form>
+        </div>
+        <div class="form-success" aria-live="polite">
+          <h3>You’re almost there</h3>
+          <p>The membership enquiry page is opening. If it didn’t open, <a href="https://members.coworx.app/enquiry" target="_blank" rel="noopener noreferrer">tap here</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Minimal footer -->
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year"></span> coWORX. Global City, Virar West.</p>
+      <p>
+        <a href="mailto:gohil@coworx.app">gohil@coworx.app</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+
+    function wireForm(formId, cardId) {
+      var form = document.getElementById(formId);
+      var card = document.getElementById(cardId);
+      if (!form || !card) return;
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var name = (form.elements.namedItem("name") || {}).value || "";
+        var phone = (form.elements.namedItem("phone") || {}).value || "";
+        var plan = (form.elements.namedItem("plan") || {}).value || "";
+
+        name = String(name).trim();
+        phone = String(phone).trim();
+        plan = String(plan).trim();
+
+        if (!name || !phone || !plan) {
+          form.reportValidity();
+          return;
+        }
+
+        card.classList.add("is-sent");
+        var success = card.querySelector(".form-success");
+        if (success) success.classList.add("is-visible");
+
+        window.location.href = "https://members.coworx.app/enquiry";
+      });
+    }
+
+    wireForm("lead-form", "tour-form");
+    wireForm("lead-form-bottom", "tour-form-bottom");
+  </script>
+</body>
+</html>
