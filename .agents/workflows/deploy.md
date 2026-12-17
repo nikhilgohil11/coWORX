@@ -1,23 +1,17 @@
 ---
-description: Deploy the project to Vercel
+description: Deploy the static coWORX site to Cloudflare
 ---
 
-1. First, ensure there are no build errors:
+1. Ensure the build passes (static export to `out/`):
 ```bash
 npm run build
 ```
 
-2. Stage and commit any pending changes:
+2. Deploy with Wrangler:
 ```bash
-git add -A
-git commit -m "Prepare for deployment"
+npm run deploy
 ```
 
-3. Push to main branch (Vercel auto-deploys from main):
-```bash
-git push origin main
-```
+3. Confirm Wrangler reports a successful publish for `coworx-website`.
 
-4. Check Vercel dashboard for deployment status at https://vercel.com
-
-**Note:** The `data/inquiries.json` file is NOT persistent on Vercel. For production use, consider migrating to a database (Supabase, Vercel Postgres, etc.).
+**Note:** The site is a static export. There are no API routes and no enquiry storage; enquiries are handled on members.coworx.app.

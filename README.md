@@ -22,7 +22,8 @@ A sophisticated, high-performance website and membership enquiry system for **co
 - **UI Components**: [shadcn/ui](https://ui.shadcn.com/) (Radix Primitives)
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Lead MGMT**: [ConvertKit API](https://developers.convertkit.com/)
-- **Storage**: JSON-based persistent file storage (Local / Vercel-ready)
+- **Hosting**: Static export (`out/`) on Cloudflare Workers assets; seat availability from static `public/seats.json`
+- **No backend**: no API routes, database or inquiry storage; enquiries go to members.coworx.app
 
 ## 🛠️ Getting Started
 
@@ -67,12 +68,11 @@ npm start
 
 ## 📂 Project Structure
 
-- `src/app`: Next.js App Router (Pages, API routes)
-- `src/components`: Reusable UI components (Navbar, SeatMap, InquiryForm)
+- `src/app`: Next.js App Router (pages, layout, styles)
+- `src/components`: Reusable UI components (Navbar, SeatMap, landing page)
 - `src/components/ui`: Primitive shadcn components
-- `src/lib`: Core logic (Seat management, JSON storage utility)
-- `data/`: Persistent JSON files for inquiries and seat status
-- `public/`: High-resolution assets and brand imagery
+- `src/lib`: Shared helpers (locations, URLs, utils)
+- `public/`: Assets, brand imagery and static `seats.json`
 
 ## 📍 Location
 
