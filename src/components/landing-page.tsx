@@ -1,11 +1,12 @@
 ﻿'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import Image from 'next/image'
 import { Navbar } from '@/components/navbar'
 import { PlatformFeatures } from '@/components/platform-features'
 import { CoworxLocations, LocationPills } from '@/components/coworx-locations'
 import { SeatMap } from '@/components/seat-map'
+import { HorizontalScroll } from '@/components/horizontal-scroll'
 import { Button } from '@/components/ui/button'
 import { MEMBER_APP_URL, MEMBER_LOGIN_URL, MEMBER_PORTAL_URL, SPACE_PORTAL_URL } from '@/lib/urls'
 import {
@@ -14,7 +15,7 @@ import {
   Phone, Mail, Instagram, ChevronLeft, ChevronRight, X,
   Building2, Sparkles, Heart
 } from 'lucide-react'
-import { motion, AnimatePresence, useInView } from 'framer-motion'
+import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'framer-motion'
 
 const plans = [
   { name: 'Daily', duration: '2 Hours', price: 99, popular: false },
@@ -94,27 +95,18 @@ const testimonials = [
 export function LandingPage() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(true)
   const [selectedImage, setSelectedImage] = useState<number | null>(null)
-  const [currentTestimonial, setCurrentTestimonial] = useState(0)
 
-  const plansRef = useRef<HTMLDivElement>(null)
-  const galleryRef = useRef<HTMLDivElement>(null)
   const aboutRef = useRef<HTMLDivElement>(null)
-  const testimonialsRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
 
-  const plansInView = useInView(plansRef, { once: true, margin: '-80px' })
-  const galleryInView = useInView(galleryRef, { once: true, margin: '-80px' })
+  // Mild hero parallax: content drifts down and fades as you scroll past
+  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const heroY = useTransform(heroProgress, [0, 1], [0, 120])
+  const heroOpacity = useTransform(heroProgress, [0, 0.8], [1, 0])
+
   const aboutInView = useInView(aboutRef, { once: true, margin: '-80px' })
-  const testimonialsInView = useInView(testimonialsRef, { once: true, margin: '-80px' })
 
-
-  // Auto-rotate testimonials
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)
-    }, 5000)
-    return () => clearInterval(timer)
-  }, [])
 
   const toggleVideo = () => {
     if (videoRef.current) {
@@ -133,7 +125,7 @@ export function LandingPage() {
 
       <main className="flex-1">
         {/* ========== HERO SECTION with Video Background ========== */}
-        <section className="relative overflow-hidden min-h-[90vh] flex items-center justify-center">
+        <section ref={heroRef} className="relative overflow-hidden min-h-[90vh] flex items-center justify-center">
           {/* Video Background */}
           <div className="absolute inset-0 z-0">
             <video
@@ -163,7 +155,7 @@ export function LandingPage() {
           </button>
 
           {/* Hero Content */}
-          <div className="container mx-auto px-4 relative z-10 text-center">
+          <motion.div style={{ y: heroY, opacity: heroOpacity }} className="container mx-auto px-4 relative z-10 text-center">
             <div className="max-w-5xl mx-auto space-y-8">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -235,7 +227,7 @@ export function LandingPage() {
                 ))}
               </motion.div> */}
             </div>
-          </div>
+          </motion.div>
 
           {/* Scroll indicator */}
           {/* <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
@@ -657,19 +649,20 @@ export function LandingPage() {
         </section>
 
         {/* ========== GALLERY SECTION ========== */}
-        <section id="gallery" ref={galleryRef} className="relative py-20 md:py-32 bg-slate-50 dark:bg-[#1e3a5f]/30 border-y border-slate-200/60 dark:border-slate-800/60 overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20 dark:opacity-5">
-            <div className="absolute top-[30%] right-[-5%] w-[30%] h-[30%] rounded-full bg-[#f5a623]/10 blur-[100px]" />
-            <div className="absolute bottom-[10%] left-[-5%] w-[25%] h-[25%] rounded-full bg-[#d4a012]/10 blur-[100px]" />
-          </div>
-
-          <div className="container mx-auto px-4 relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={galleryInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7 }}
-              className="text-center mb-14 md:mb-20"
-            >
+        <HorizontalScroll
+          id="gallery"
+          className="bg-slate-50 dark:bg-[#1e3a5f]/30 border-y border-slate-200/60 dark:border-slate-800/60"
+          cardClassName="w-[80vw] sm:w-[22rem] md:w-[32rem]"
+          decor={
+            <>
+            <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20 dark:opacity-5">
+              <div className="absolute top-[30%] right-[-5%] w-[30%] h-[30%] rounded-full bg-[#f5a623]/10 blur-[100px]" />
+              <div className="absolute bottom-[10%] left-[-5%] w-[25%] h-[25%] rounded-full bg-[#d4a012]/10 blur-[100px]" />
+            </div>
+            </>
+          }
+          header={
+            <div className="text-center mb-2 md:mb-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5a623]/15 dark:bg-[#f5a623]/15 text-[#d4a012] dark:text-[#f5a623] text-xs font-bold uppercase tracking-wider mb-5">
                 <Sparkles className="h-3 w-3" />
                 Our Space
@@ -680,16 +673,12 @@ export function LandingPage() {
               <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
                 Designed for focus, comfort, and collaboration - take a peek at where the magic happens.
               </p>
-            </motion.div>
-
-            {/* Gallery Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto">
+            </div>
+          }
+        >
               {galleryImages.map((image, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={galleryInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.1 * i }}
                   className="group relative rounded-2xl overflow-hidden shadow-[0_10px_30px_-10px_rgba(245,166,35,0.2)] border border-[#f5a623]/5 hover:shadow-[0_20px_40px_-12px_rgba(245,166,35,0.4)] transition-all duration-500 cursor-pointer"
                   onClick={() => setSelectedImage(i)}
                 >
@@ -698,7 +687,7 @@ export function LandingPage() {
                     alt={image.alt}
                     width={800}
                     height={600}
-                    className="w-full h-56 md:h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-[40vh] max-h-[26rem] min-h-56 object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
@@ -711,10 +700,9 @@ export function LandingPage() {
                   <div className="absolute top-3 right-3 bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
                     View
                   </div>
-                </motion.div>
+                </div>
               ))}
-            </div>
-          </div>
+        </HorizontalScroll>
 
           {/* Lightbox */}
           <AnimatePresence>
@@ -773,7 +761,6 @@ export function LandingPage() {
               </motion.div>
             )}
           </AnimatePresence>
-        </section>
 
         {/* ========== LIVE SEAT AVAILABILITY SECTION ========== */}
         <section id="seats" className="relative py-20 md:py-32 overflow-hidden">
@@ -815,19 +802,20 @@ export function LandingPage() {
         </section>
 
         {/* ========== PLANS SECTION ========== */}
-        <section id="plans" className="relative py-20 md:py-32 bg-white dark:bg-[#0d2137] overflow-hidden">
+        <HorizontalScroll
+          id="plans"
+          className="bg-white dark:bg-[#0d2137]"
+          cardClassName="w-[78vw] sm:w-72 md:w-80"
+          decor={
+            <>
           <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20 dark:opacity-5">
             <div className="absolute top-[20%] right-[-5%] w-[30%] h-[30%] rounded-full bg-[#f5a623]/10 blur-[100px]" />
             <div className="absolute bottom-[10%] left-[-5%] w-[25%] h-[25%] rounded-full bg-[#d4a012]/10 blur-[100px]" />
           </div>
-
-          <div ref={plansRef} className="container mx-auto px-4 relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={plansInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7 }}
-              className="text-center mb-14 md:mb-20"
-            >
+            </>
+          }
+          header={
+            <div className="text-center mb-0 md:mb-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5a623]/15 dark:bg-[#f5a623]/15 text-[#d4a012] dark:text-[#f5a623] text-xs font-bold uppercase tracking-wider mb-5">
                 <Crown className="h-3 w-3" />
                 Flexible Plans
@@ -838,15 +826,17 @@ export function LandingPage() {
               <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
                 Plans and pricing for our coworking space in Virar, India.
               </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6 max-w-7xl mx-auto">
-              {plans.map((plan, i) => (
-                <motion.div
+            </div>
+          }
+          footer={
+            <p className="text-center text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-lg mx-auto">
+              All plans include complimentary access to common areas, power backup, and a vibrant community of professionals.
+            </p>
+          }
+        >
+              {plans.map((plan) => (
+                <div
                   key={plan.name}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={plansInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.1 * i }}
                   className={`group relative flex flex-col rounded-2xl p-6 md:p-7 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl ${plan.popular
                     ? 'bg-gradient-to-br from-[#f5a623] to-[#d4a012] text-white shadow-xl shadow-[#f5a623]/25 ring-2 ring-[#f5a623]/50 scale-[1.03] z-10'
                     : 'bg-white/70 dark:bg-[#1e3a5f]/60 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/60 shadow-sm hover:shadow-xl'
@@ -911,30 +901,16 @@ export function LandingPage() {
                     Get Started
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
-                </motion.div>
+                </div>
               ))}
-            </div>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={plansInView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.9 }}
-              className="text-center text-sm text-slate-500 dark:text-slate-400 mt-12 max-w-lg mx-auto"
-            >
-              All plans include complimentary access to common areas, power backup, and a vibrant community of professionals.
-            </motion.p>
-          </div>
-        </section>
+        </HorizontalScroll>
 
         {/* ========== TESTIMONIALS SECTION ========== */}
-        <section ref={testimonialsRef} className="relative py-20 md:py-32 bg-slate-50 dark:bg-[#1e3a5f]/30 border-y border-slate-200/60 dark:border-slate-800/60 overflow-hidden">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={testimonialsInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7 }}
-              className="text-center mb-14 md:mb-20"
-            >
+        <HorizontalScroll
+          className="bg-slate-50 dark:bg-[#1e3a5f]/30 border-y border-slate-200/60 dark:border-slate-800/60"
+          cardClassName="w-[85vw] sm:w-[26rem] md:w-[36rem]"
+          header={
+            <div className="text-center mb-0 md:mb-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5a623]/15 dark:bg-[#f5a623]/15 text-[#d4a012] dark:text-[#f5a623] text-xs font-bold uppercase tracking-wider mb-5">
                 <Star className="h-3 w-3" />
                 Testimonials
@@ -945,58 +921,39 @@ export function LandingPage() {
               <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
                 Hear from professionals who work at our flagship coWORX space in Virar West.
               </p>
-            </motion.div>
-
-            {/* Testimonials Carousel */}
-            <div className="max-w-3xl mx-auto">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentTestimonial}
-                  initial={{ opacity: 0, x: 50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -50 }}
-                  transition={{ duration: 0.5 }}
-                  className="bg-white dark:bg-[#1e3a5f] rounded-3xl p-8 md:p-12 shadow-xl border border-slate-200/60 dark:border-slate-800/60 relative"
+            </div>
+          }
+        >
+              {testimonials.map((t) => (
+                <div
+                  key={t.name}
+                  className="h-full bg-white dark:bg-[#1e3a5f] rounded-3xl p-8 md:p-10 shadow-xl border border-slate-200/60 dark:border-slate-800/60 relative"
                 >
                   <Quote className="absolute top-6 right-6 h-12 w-12 text-[#faf9f6] dark:text-[#1e3a5f]/30" />
 
                   {/* Stars */}
                   <div className="flex gap-1 mb-6">
-                    {Array(testimonials[currentTestimonial].rating).fill(0).map((_, i) => (
+                    {Array(t.rating).fill(0).map((_, i) => (
                       <Star key={i} className="h-5 w-5 text-[#f5a623] fill-[#f5a623]" />
                     ))}
                   </div>
 
                   <p className="text-lg md:text-xl text-slate-700 dark:text-slate-300 leading-relaxed mb-8 italic">
-                    &ldquo;{testimonials[currentTestimonial].text}&rdquo;
+                    &ldquo;{t.text}&rdquo;
                   </p>
 
                   <div className="flex items-center gap-4">
                     <div className="h-14 w-14 rounded-full bg-gradient-to-br from-[#f5a623] to-[#d4a012] flex items-center justify-center text-white font-bold text-lg shadow-lg">
-                      {testimonials[currentTestimonial].avatar}
+                      {t.avatar}
                     </div>
                     <div>
-                      <p className="font-bold text-[#1e3a5f] dark:text-white">{testimonials[currentTestimonial].name}</p>
-                      <p className="text-sm text-slate-500 dark:text-slate-400">{testimonials[currentTestimonial].role}</p>
+                      <p className="font-bold text-[#1e3a5f] dark:text-white">{t.name}</p>
+                      <p className="text-sm text-slate-500 dark:text-slate-400">{t.role}</p>
                     </div>
                   </div>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Dots */}
-              <div className="flex justify-center gap-2 mt-8">
-                {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentTestimonial(i)}
-                    className={`h-2.5 rounded-full transition-all duration-300 ${i === currentTestimonial ? 'w-8 bg-[#f5a623]' : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-[#f5a623]/30'
-                      }`}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+                </div>
+              ))}
+        </HorizontalScroll>
 
         {/* ========== PLATFORM CTA BANNER ========== */}
         <section className="relative py-20 md:py-28 overflow-hidden">
