@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { HorizontalScroll } from '@/components/horizontal-scroll'
 import {
   LayoutGrid,
   CreditCard,
@@ -84,20 +84,20 @@ const platformFeatures: PlatformFeature[] = [
 
 export function PlatformFeatures() {
   return (
-    <section id="platform" className="relative py-20 md:py-32 bg-slate-50 dark:bg-[#1e3a5f]/30 border-y border-slate-200/60 dark:border-slate-800/60 overflow-hidden">
+    <HorizontalScroll
+      id="platform"
+      className="bg-slate-50 dark:bg-[#1e3a5f]/30 border-y border-slate-200/60 dark:border-slate-800/60"
+      cardClassName="w-[82vw] sm:w-80 md:w-[22rem]"
+      decor={
+        <>
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20 dark:opacity-5">
         <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-[#f5a623]/20 blur-[120px]" />
         <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[#d4a012]/20 blur-[120px]" />
       </div>
-
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14 md:mb-20"
-        >
+        </>
+      }
+      header={
+        <div className="text-center mb-0 md:mb-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5a623]/15 dark:bg-[#f5a623]/15 text-[#d4a012] dark:text-[#f5a623] text-xs font-bold uppercase tracking-wider mb-5">
             <Sparkles className="h-3 w-3" />
             The coWORX Platform
@@ -109,17 +109,13 @@ export function PlatformFeatures() {
           <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Operational at Virar,India space
           </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {platformFeatures.map((feature, i) => (
-            <motion.div
+        </div>
+      }
+    >
+      {platformFeatures.map((feature) => (
+        <div
               key={feature.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.08 * i }}
-              className="group p-6 md:p-8 rounded-3xl bg-white/80 dark:bg-[#0d2137]/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 hover:bg-white dark:hover:bg-[#0d2137] transition-all duration-500 shadow-sm hover:shadow-2xl hover:-translate-y-2"
+              className="group h-full p-6 md:p-8 rounded-3xl bg-white/80 dark:bg-[#0d2137]/80 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50 hover:bg-white dark:hover:bg-[#0d2137] transition-all duration-500 shadow-sm hover:shadow-2xl hover:-translate-y-2"
             >
               <div className="flex justify-start mb-5">
                 <div
@@ -142,10 +138,8 @@ export function PlatformFeatures() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+            </div>
+      ))}
+    </HorizontalScroll>
   )
 }
